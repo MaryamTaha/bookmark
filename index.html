@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Amatic+SC:wght@400;700&family=Architects+Daughter&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&family=Exo:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <section>
+      <div
+        class="container d-flex justify-content-center align-items-center py-5"
+      >
+        <h1 class="position-relative w-fit">Bookmarker</h1>
+      </div>
+    </section>
+    <section>
+      <div class="container mt-4 bookmark-body py-4">
+        <h3 class="text-center mb-3">
+          <i class="fa-solid fa-bookmark"></i>Bookmark your favorite sites<i
+            class="fa-solid fa-bookmark"
+          ></i>
+        </h3>
+        <form class="px-2">
+          <div class="mb-3 fw-bold">
+            <label for="siteName" class="form-label mb-2"
+              ><i class="fa-solid fa-book-bookmark"></i> Site Name</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="siteName"
+              placeholder="Bookmark Name"
+              autocomplete="off"
+              oninput="validate(nameRegex, siteNameInput)"
+            />
+          </div>
+          <div class="mb-3 fw-bold">
+            <label for="siteUrl" class="form-label mb-2"
+              ><i class="fa-solid fa-link"></i> Site URL</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="siteUrl"
+              placeholder="Website URL"
+              autocomplete="off"
+              oninput="validate(urlRegex, siteUrlInput)"
+            />
+          </div>
+          <div class="text-center mb-3">
+            <button
+              type="button"
+              id="submitBtn"
+              class="mt-3 px-5 py-2 btn btn-submit"
+              onclick="addUrl()"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section>
+      <div class="container mt-4">
+        <table class="table">
+          <thead>
+            <tr class="text-center">
+              <th scope="col">index</th>
+              <th scope="col">Website Name</th>
+              <th scope="col">Visit</th>
+              <th scope="col">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="siteContainer"></tbody>
+        </table>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>
